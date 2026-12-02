@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NUMPUZ PRO — Classic Number Puzzle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="theme-purple">
+  <!-- Ambient Background Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP GLOBAL BAR -->
+    <header class="top-bar glass">
+      <div class="player-pill">
+        <div class="rank-badge" id="playerRankBadge">LVL 1</div>
+        <div class="player-meta">
+          <span class="meta-label">O‘YINCHI DARAJASI</span>
+          <strong id="playerTierText">Beginner</strong>
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-pill">
+          <span class="stat-icon">🏆</span>
+          <div>
+            <small>REKORD</small>
+            <strong id="highScoreDisplay">0</strong>
+          </div>
+        </div>
+        <div class="stat-pill coin-pill">
+          <span class="stat-icon">🪙</span>
+          <div>
+            <small>COINS</small>
+            <strong id="coinBalanceDisplay">100</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 1. HOME SCREEN ==================== -->
+    <main id="homeScreen" class="screen active">
+      <div class="hero-card glass">
+        <div class="logo-wrapper">
+          <div class="logo-tiles">
+            <span>1</span><span>2</span><span>3</span><span class="accent-tile">★</span>
+          </div>
+          <h1 class="game-title">NUMPUZ <span>PRO</span></h1>
+          <p class="game-subtitle">Classic Sliding Number Puzzle Edition</p>
+        </div>
+
+        <!-- Quick Size Selector -->
+        <div class="quick-mode-section">
+          <div class="section-label">TEZKOR REJIM (CLASSIC)</div>
+          <div class="size-grid" id="quickSizeGrid">
+            <button class="size-btn" data-size="3">
+              <strong>3×3</strong>
+              <span>Easy</span>
+            </button>
+            <button class="size-btn active" data-size="4">
+              <strong>4×4</strong>
+              <span>Normal</span>
+            </button>
+            <button class="size-btn" data-size="5">
+              <strong>5×5</strong>
+              <span>Hard</span>
+            </button>
+            <button class="size-btn" data-size="6">
+              <strong>6×6</strong>
+              <span>Expert</span>
+            </button>
+            <button class="size-btn" data-size="7">
+              <strong>7×7</strong>
+              <span>Master</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="home-actions">
+          <button id="playQuickBtn" class="btn btn-primary btn-xl pulse-glow">
+            <span>▶</span> PLAY CLASSIC
+          </button>
+
+          <button id="openLevelsBtn" class="btn btn-secondary btn-lg">
+            <span>🗺️</span> LEVELS (100 BOSQICH)
+          </button>
+
+          <div class="action-row-3">
+            <button id="openDailyBtn" class="btn btn-glass">
+              <span class="btn-emoji">🎁</span>
+              <span>DAILY REWARD</span>
+              <span id="dailyDot" class="notif-dot"></span>
+            </button>
+            <button id="openShopBtn" class="btn btn-glass">
+              <span class="btn-emoji">🛍️</span>
+              <span>SHOP</span>
+            </button>
+            <button id="openSettingsBtn" class="btn btn-glass">
+              <span class="btn-emoji">⚙️</span>
+              <span>SETTINGS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 2. LEVELS SCREEN ==================== -->
+    <section id="levelsScreen" class="screen">
+      <div class="screen-header glass">
+        <button class="icon-btn back-home-btn" title="Bosh sahifa">←</button>
+        <div>
+          <h2>100 LEVELS CAMPAIGN</h2>
+          <p id="levelsProgressText">Ochilgan: 1 / 100 • Yulduzlar: 0 / 300</p>
+        </div>
+        <div class="filter-tabs" id="tierFilterTabs">
+          <button class="tab-chip active" data-tier="all">Barchasi</button>
+          <button class="tab-chip" data-tier="Beginner">1-10</button>
+          <button class="tab-chip" data-tier="Easy">11-20</button>
+          <button class="tab-chip" data-tier="Normal">21-35</button>
+          <button class="tab-chip" data-tier="Medium">36-50</button>
+          <button class="tab-chip" data-tier="Hard">51-65</button>
+          <button class="tab-chip" data-tier="Expert">66-80</button>
+          <button class="tab-chip" data-tier="Master">81-90</button>
+          <button class="tab-chip" data-tier="Legendary">91-100</button>
+        </div>
+      </div>
+
+      <div class="levels-grid-wrapper glass">
+        <div id="levelsGrid" class="levels-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" class="screen">
+      <!-- Top Game Controls -->
+      <div class="game-top-controls glass">
+        <button id="gameBackBtn" class="ctrl-btn" title="Orqaga">
+          <span>←</span> BACK
+        </button>
+
+        <div class="level-title-box">
+          <span id="gameModeBadge" class="mode-badge">LEVEL 1</span>
+          <strong id="gameTierTitle">Beginner • 3×3</strong>
+        </div>
+
+        <button id="gameSoundBtn" class="ctrl-btn icon-only" title="Ovoz">
+          🔊
+        </button>
+      </div>
+
+      <!-- HUD: Timer, Moves, Best -->
+      <div class="game-hud">
+        <div class="hud-card glass" id="timerCard">
+          <span class="hud-label">⏱️ VAQT</span>
+          <strong id="timerDisplay" class="hud-value">02:00</strong>
+        </div>
+        <div class="hud-card glass">
+          <span class="hud-label">👣 HARAKAT</span>
+          <strong id="movesDisplay" class="hud-value">0</strong>
+        </div>
+        <div class="hud-card glass">
+          <span class="hud-label">🏅 REKORD</span>
+          <strong id="levelBestDisplay" class="hud-value">--</strong>
+        </div>
+      </div>
+
+      <!-- Puzzle Board Area -->
+      <div class="board-container glass" id="boardContainer">
+        <div id="puzzleBoard" class="puzzle-board"></div>
+
+        <!-- 3-2-1 Countdown Overlay -->
+        <div id="countdownOverlay" class="board-overlay hidden">
+          <div id="countdownNumber" class="countdown-num">3</div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="board-overlay hidden">
+          <div class="pause-box glass">
+            <h3>⏸ O‘YIN TO‘XTATILDI</h3>
+            <p>Sekundomer vaqtincha to‘xtatildi</p>
+            <button id="resumeBtn" class="btn btn-primary btn-lg">▶ RESUME</button>
+            <button id="pauseRestartBtn" class="btn btn-secondary">🔄 RESTART</button>
+            <button id="pauseHomeBtn" class="btn btn-glass">🏠 BOSH SAHIFA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="game-bottom-bar glass">
+        <button id="restartBtn" class="action-tool-btn">
+          <span class="tool-icon">🔄</span>
+          <span>RESTART</span>
+        </button>
+        <button id="pauseBtn" class="action-tool-btn">
+          <span class="tool-icon">⏸️</span>
+          <span>PAUSE</span>
+        </button>
+        <button id="undoBtn" class="action-tool-btn">
+          <span class="tool-icon">↩️</span>
+          <span>UNDO</span>
+        </button>
+        <button id="hintBtn" class="action-tool-btn hint-btn">
+          <span class="tool-icon">💡</span>
+          <span>HINT <small>(-10🪙)</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SHOP SCREEN ==================== -->
+    <section id="shopScreen" class="screen">
+      <div class="screen-header glass">
+        <button class="icon-btn back-home-btn">←</button>
+        <div>
+          <h2>NUMPUZ SHOP</h2>
+          <p>Tangachalaringizga yangi mavzu va plitka dizaynlari sotib oling</p>
+        </div>
+      </div>
+
+      <div id="shopGrid" class="shop-grid"></div>
+    </section>
+
+    <!-- ==================== 5. DAILY REWARD MODAL ==================== -->
+    <div id="dailyModal" class="modal-backdrop hidden">
+      <div class="modal-card glass">
+        <div class="modal-header">
+          <h3>🎁 KUNDALIK MUKOFOT</h3>
+          <button class="close-modal-btn" data-close="dailyModal">✕</button>
+        </div>
+        <p class="modal-desc">Har kuni o‘yinga kiring va bepul tangachalarni qo‘lga kiriting!</p>
+        <div id="dailyGrid" class="daily-grid"></div>
+        <button id="claimDailyBtn" class="btn btn-primary btn-lg full-width">MUKOFOTNI OLISH</button>
+      </div>
+    </div>
+
+    <!-- ==================== 6. SETTINGS MODAL ==================== -->
+    <div id="settingsModal" class="modal-backdrop hidden">
+      <div class="modal-card glass">
+        <div class="modal-header">
+          <h3>⚙️ SOZLAMALAR</h3>
+          <button class="close-modal-btn" data-close="settingsModal">✕</button>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <strong>🔊 Sound Effects</strong>
+              <small>Plitka surish va g‘alaba tovushlari</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="soundToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>🎵 Background Music</strong>
+              <small>Fon musiqasi (ambient synth)</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="musicToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>📳 Vibration</strong>
+              <small>Mobil qurilmalarda tebranish</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="vibrationToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>🌓 Dark / Light Mode</strong>
+              <small>Yorug‘ yoki tungi rejim</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="lightModeToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <button id="resetProgressBtn" class="btn btn-danger full-width">
+          🗑️ RESET PROGRESS
+        </button>
+
+        <!-- Confirm Reset Box -->
+        <div id="resetConfirmBox" class="confirm-box hidden">
+          <p>⚠️ Barcha levellar, tangachalar va rekordlar o‘chiriladi. Tasdiqlaysizmi?</p>
+          <div class="confirm-actions">
+            <button id="confirmResetYes" class="btn btn-danger">Ha, o‘chirilsin</button>
+            <button id="confirmResetNo" class="btn btn-glass">Bekor qilish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 7. VICTORY MODAL ==================== -->
+    <div id="winModal" class="modal-backdrop hidden">
+      <div class="modal-card glass win-card">
+        <div id="newRecordBadge" class="new-record-banner hidden">🔥 YANGI REKORD! 🔥</div>
+        <h2 class="win-title">LEVEL COMPLETED!</h2>
+        <p id="winSubtitle" class="modal-desc">Ajoyib natija!</p>
+
+        <div class="stars-row" id="winStarsRow">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+
+        <div class="win-stats-grid">
+          <div class="win-stat">
+            <span>⏱️ Sarflangan vaqt</span>
+            <strong id="winTimeStat">00:24</strong>
+          </div>
+          <div class="win-stat">
+            <span>👣 Yurishlar</span>
+            <strong id="winMovesStat">18</strong>
+          </div>
+          <div class="win-stat highlight">
+            <span>🪙 Yig‘ilgan coins</span>
+            <strong id="winCoinsStat">+20</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions-col">
+          <button id="nextLevelBtn" class="btn btn-primary btn-lg full-width">
+            NEXT LEVEL ➔
+          </button>
+          <button id="winHomeBtn" class="btn btn-glass full-width">
+            🏠 HOME
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 8. LOSE MODAL ==================== -->
+    <div id="loseModal" class="modal-backdrop hidden">
+      <div class="modal-card glass lose-card">
+        <div class="lose-icon">⏰</div>
+        <h2 class="lose-title">YOU LOSE</h2>
+        <p class="modal-desc">Ajratilgan vaqt tugadi! Yana bir bor urinib ko‘ring.</p>
+        <div class="modal-actions-col">
+          <button id="loseRetryBtn" class="btn btn-primary btn-lg full-width">
+            🔄 QAYTA URINISH
+          </button>
+          <button id="loseHomeBtn" class="btn btn-glass full-width">
+            🏠 BOSH SAHIFAGA QAYTISH
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
